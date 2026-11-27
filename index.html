@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de Treinamento KUTT · Teknova</title>
+<meta name="description" content="Guia passo a passo para começar a usar sua plotter de recorte KUTT da Teknova, com vídeos de treinamento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800;900&family=Kaushan+Script&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: acolhedor e direto, como um técnico amigo guiando a instalação.
+IDEA: o manual impresso da caixa, virado trilha de 6 passos com vídeos no lugar dos ícones.
+PICTURE: a plotter KUTT em destaque sob um foco de luz, como na capa do PDF.
+COLOUR and TYPE: grafite #333 + cinza claro + ciano Teknova #29a9d6; Montserrat 800 + Kaushan Script.
+LAYOUT: hero escuro, faixas alternando grafite/claro, passo numerado em script à esquerda.
+*/
+:root{
+  color-scheme:light dark;
+  --cyan:#29a9d6; --cyan-d:#1b8fb9;
+  --dark:#333436; --dark-2:#2a2b2d;
+  --bg:light-dark(#ececec,#1d1e20);
+  --card:light-dark(#ffffff,#28292c);
+  --ink:light-dark(#2b2c2e,#ececec);
+  --muted:light-dark(#5d6066,#a9adb3);
+  --line:light-dark(#d8d8d8,#3a3c40);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--cyan)}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.02em}
+h3{font-size:20px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.dark{background:var(--dark);color:#f1f1f1;--muted:#b9bcc1;--card:#3d3e41;--line:#4a4c50}
+.script{font-family:"Kaushan Script",cursive;color:var(--cyan);font-weight:400}
+
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:rgba(42,43,45,.92);backdrop-filter:blur(8px);border-bottom:3px solid var(--cyan)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,18px);max-width:none}
+.top .logo{height:20px;width:auto;filter:brightness(0) invert(1)}
+.top nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+.top nav a{flex:none;color:#e6e6e6;text-decoration:none;font-size:13px;font-weight:600;padding:8px 10px;border-radius:8px}
+.top nav a:hover,.top nav a:focus-visible{background:#ffffff1a}
+.top nav a.done::after{content:" ✓";color:var(--cyan)}
+
+/* hero */
+.hero{background:radial-gradient(ellipse at 50% 70%,#4a4b4e 0,var(--dark) 55%,var(--dark-2) 100%);color:#fff;padding:clamp(40px,6vw,80px) max(5vw,18px) 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero .bv{font-size:clamp(44px,6.5vw,84px);line-height:.9;display:block;transform:rotate(-4deg);margin-bottom:-.12em;position:relative;z-index:1}
+.hero h1{font-size:clamp(58px,10vw,132px);font-weight:900;letter-spacing:-.04em;line-height:.9}
+.hero .lead{padding-bottom:clamp(36px,5vw,72px)}
+.hero .lead h2{font-size:clamp(24px,2.6vw,32px);margin:28px 0 12px}
+.hero .lead p{color:#cfd1d4;max-width:46ch;margin:0 0 26px}
+.cta{display:inline-flex;align-items:center;gap:12px;background:var(--cyan);color:#fff;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:999px;min-height:48px;font-size:17px}
+.cta:hover{background:var(--cyan-d)}
+.cta .script{color:#fff;font-size:24px}
+.hero .pic{position:relative;align-self:end}
+.hero .pic::before{content:"";position:absolute;left:18%;right:18%;top:-10%;bottom:0;background:radial-gradient(ellipse at 50% 0,#ffffff55,transparent 70%);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)}
+.hero .pic img{position:relative;width:100%;filter:drop-shadow(0 30px 30px #0008)}
+
+/* progresso */
+.prog{background:var(--dark-2);color:#ddd;padding:14px max(5vw,18px)}
+.prog .wrap{display:flex;align-items:center;gap:16px;font-size:14px;font-weight:600}
+.bar{flex:1;height:8px;border-radius:9px;background:#ffffff1f;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--cyan);transition:width .4s}
+
+/* passos */
+.step-h{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:end;margin-bottom:clamp(26px,4vw,44px)}
+.num{align-self:start;font-family:"Kaushan Script",cursive;color:var(--cyan);font-size:clamp(64px,8vw,96px);line-height:.8;grid-row:span 2}
+.step-h p{margin:6px 0 0;color:var(--muted);font-size:17px}
+.done-btn{margin-top:clamp(28px,4vw,40px);display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:10px 20px;border-radius:999px;border:2px solid var(--cyan);background:transparent;color:inherit;font:600 15px Montserrat,sans-serif;cursor:pointer}
+.done-btn:hover{background:#29a9d61a}
+.done-btn[aria-pressed=true]{background:var(--cyan);color:#fff}
+.done-btn[aria-pressed=true] .lbl::before{content:"✓ "}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.items li{background:var(--card);border-radius:16px;padding:22px 16px;display:flex;flex-direction:column;align-items:center;gap:12px;font-weight:700;font-size:17px;text-align:center}
+.items .ic{height:72px;display:grid;place-items:center}
+.items .ic img,.items .ic svg{max-height:72px;width:auto}
+.note{margin-top:20px;color:var(--muted)}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,32px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border-radius:18px;padding:clamp(18px,2.4vw,26px);display:flex;flex-direction:column;gap:14px}
+.card .head{display:flex;align-items:center;gap:16px}
+.card .head img{height:56px;width:auto}
+.card p{margin:0;color:var(--muted)}
+
+/* vídeo */
+.vid{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#3b3c3f,#1f2022);border:0;padding:0;width:100%;cursor:pointer;color:#fff;font:inherit;display:block;text-decoration:none}
+.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.vid:hover img{transform:scale(1.04)}
+.vid .play{position:absolute;left:50%;top:50%;width:72px;height:50px;margin:-25px 0 0 -36px;background:var(--cyan);border-radius:14px;display:grid;place-items:center;box-shadow:0 8px 24px #0006;transition:transform .2s}
+.vid:hover .play{transform:scale(1.1)}
+.vid .play::after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.vid .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 10px;background:linear-gradient(transparent,#000c);font-size:13px;font-weight:600;text-align:left}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt{font-size:13px;font-weight:600;text-decoration:none;align-self:flex-start}
+.yt:hover{text-decoration:underline}
+
+.opt{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;align-items:start;border-left:4px solid var(--cyan);padding:6px 0 6px 20px}
+.opt svg{width:56px;height:56px}
+.opt h3{margin-bottom:6px}
+.opt p{margin:0;color:var(--muted)}
+.opt strong{color:var(--cyan)}
+
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sw .card{position:relative;padding-top:34px}
+.sw .n{position:absolute;top:-30px;left:18px;font-size:56px;font-weight:900;color:var(--muted);opacity:.55;line-height:1}
+.sw .logo{height:46px;display:flex;align-items:center}
+.sw .logo img{max-height:46px;width:auto}
+.txt-logo{font-size:34px;font-weight:900;letter-spacing:-.03em;line-height:1}.txt-logo b{color:var(--cyan)}
+.vid.soon{cursor:default;display:grid;place-items:center;text-align:center;font-size:14px;font-weight:600;color:#c9cbcf;padding:16px}
+.sw .other{justify-content:center;text-align:center;background:var(--dark);color:#fff}
+.sw .other h3{font-size:26px}
+.sw .other p{color:#c9cbcf}
+
+.list5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sub{margin:44px 0 16px;font-size:15px;font-weight:700;color:var(--muted)}
+
+.test{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.test img{filter:drop-shadow(0 24px 26px #0005);max-height:560px;width:auto;margin:0 auto}
+.tips{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.tips li{background:var(--card);border-radius:12px;padding:12px 16px;display:flex;gap:12px;align-items:center;font-weight:600}
+.tips b{color:var(--cyan);font-size:20px}
+
+.ready{background:radial-gradient(ellipse at 70% 60%,#47484b,var(--dark) 60%);color:#fff;overflow:hidden;position:relative}
+.ready img{max-height:460px;width:auto;margin:0 auto}
+.ready .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.ready h2{font-size:clamp(30px,4.4vw,54px);font-weight:900;text-transform:uppercase;line-height:1}
+.ready h2 .script{display:block;text-transform:none;font-size:1.25em;line-height:.9;margin:4px 0;transform:rotate(-3deg)}
+.ready .check{position:absolute;left:-60px;bottom:-60px;width:260px;opacity:.18}
+
+.help .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.help p{color:var(--muted);font-size:17px;max-width:48ch}
+.help .script{font-size:clamp(36px,4.5vw,56px);display:block;margin-top:16px;transform:rotate(-3deg)}
+.wa{display:inline-flex;align-items:center;gap:10px;background:#25d366;color:#fff;text-decoration:none;font-weight:800;padding:14px 24px;border-radius:999px;margin-top:20px;min-height:48px}
+.wa[hidden]{display:none}
+
+footer{background:var(--dark-2);color:#aaa;padding:28px max(5vw,18px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer img{height:18px;width:auto;filter:brightness(0) invert(1)}
+
+@media(max-width:900px){
+  .sw{row-gap:44px}
+  .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  .sw{grid-template-columns:minmax(0,1fr)}
+  .top nav{display:none}
+  .hero .wrap,.test,.ready .wrap,.help .wrap,.grid2,.list5{grid-template-columns:minmax(0,1fr)}
+  .hero .pic{order:-1;max-width:520px}
+  .items{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){
+  .sw,.grid3{grid-template-columns:minmax(0,1fr)}
+  .opt{grid-template-columns:44px minmax(0,1fr);gap:14px}.opt svg{width:44px;height:44px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img class="logo" src="assets/logo-teknova.webp" alt="Teknova" width="600" height="87">
+    <nav aria-label="Passos">
+      <a href="#passo-1">1 · Caixa</a><a href="#passo-2">2 · Montagem</a><a href="#passo-3">3 · Software</a>
+      <a href="#passo-4">4 · Instalação</a><a href="#passo-5">5 · Treinamento</a><a href="#passo-6">6 · Teste</a><a href="#ajuda">Ajuda</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="lead">
+      <span class="script bv">Bem-vindo à</span>
+      <h1>TEKNOVA!</h1>
+      <h2>Parabéns pela sua nova máquina!</h2>
+      <p>Estamos muito felizes com sua nova aquisição. Temos a certeza de que a máquina irá te ajudar a alavancar o seu negócio. Vamos te guiar passo a passo para começar sem dificuldade!</p>
+      <a class="cta" href="#passo-1"><span class="script">Bora lá!</span> ↓</a>
+    </div>
+    <div class="pic"><img src="assets/maquina-frente.webp" alt="Plotter de recorte KUTT" width="1072" height="644"></div>
+  </div>
+</section>
+
+<div class="prog" aria-live="polite">
+  <div class="wrap"><span id="progTxt">0 de 6 passos concluídos</span><div class="bar"><i id="progBar"></i></div></div>
+</div>
+
+<!-- PASSO 1 -->
+<section class="band dark" id="passo-1">
+  <div class="wrap">
+    <div class="step-h"><span class="num">1.</span><h2>Abra a caixa com calma</h2><p>Confira se vieram todos os itens:</p></div>
+    <ul class="items">
+      <li><span class="ic"><svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="#29a9d6" stroke-width="4" stroke-linecap="round"><rect x="14" y="4" width="10" height="12" rx="2"/><rect x="40" y="4" width="10" height="12" rx="2"/><path d="M19 16v14c0 14 26 14 26 0V16"/><circle cx="32" cy="46" r="12"/><circle cx="32" cy="46" r="6"/></svg></span>Cabo USB</li>
+      <li><span class="ic"><svg viewBox="0 0 64 64" width="64" height="64" fill="#29a9d6"><rect x="22" y="2" width="6" height="16" rx="3"/><rect x="36" y="2" width="6" height="16" rx="3"/><path d="M14 18h36v10c0 10-8 18-18 18S14 38 14 28z"/><rect x="28" y="44" width="8" height="18" rx="3"/></svg></span>Cabo de tomada</li>
+      <li><span class="ic"><img src="assets/ic-suporte.webp" alt="" width="300" height="281"></span>Suporte de lâmina</li>
+      <li><span class="ic"><img src="assets/ic-lamina.webp" alt="" width="28" height="200"></span>Lâminas</li>
+      <li><span class="ic"><img src="assets/ic-pedestal.webp" alt="" width="300" height="182"></span>Pedestal</li>
+      <li><span class="ic"><svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="#29a9d6" stroke-width="4"><rect x="18" y="4" width="28" height="22" rx="3"/><rect x="25" y="10" width="5" height="8" fill="#29a9d6" stroke="none"/><rect x="34" y="10" width="5" height="8" fill="#29a9d6" stroke="none"/><path d="M14 26h36v22a14 14 0 0 1-14 14h-8a14 14 0 0 1-14-14z"/></svg></span>Pen-drive</li>
+    </ul>
+    <p class="note">Se notar algo faltando ou danificado, nos avise.</p>
+    <button class="done-btn" data-step="1" aria-pressed="false"><span class="lbl">Marcar como concluído</span></button>
+  </div>
+</section>
+
+<!-- PASSO 2 -->
+<section class="band" id="passo-2">
+  <div class="wrap">
+    <div class="step-h"><span class="num">2.</span><h2>Monte a máquina</h2><p>Siga as orientações dos vídeos abaixo.</p></div>
+    <div class="grid2">
+      <article class="card">
+        <div class="head"><img src="assets/ic-pedestal.webp" alt="" width="300" height="182"><h3>Pedestal</h3></div>
+        <p>Monte o pedestal da máquina e coloque a máquina em uma superfície firme e reta.</p>
+        <div data-video="G0FtQI1Uhy8" data-title="Montagem do pedestal"></div>
+      </article>
+      <article class="card">
+        <div class="head"><img src="assets/ic-pinch.webp" alt="" width="300" height="218"><h3>Pinch rollers</h3></div>
+        <p>Alinhe os pinch rollers (pinch arms) na direção de cada linha amarela correspondente.</p>
+        <div data-video="nCuWhEufZqY" data-title="Alinhamento dos pinch rollers"></div>
+      </article>
+    </div>
+    <button class="done-btn" data-step="2" aria-pressed="false"><span class="lbl">Marcar como concluído</span></button>
+  </div>
+</section>
+
+<!-- PASSO 3 -->
+<section class="band dark" id="passo-3">
+  <div class="wrap">
+    <div class="step-h"><span class="num">3.</span><h2>Escolha o seu software</h2><p>Entre em contato com o fornecedor do software de sua preferência.</p></div>
+    <div class="grid2">
+      <div class="opt">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"><path d="M32 4a28 28 0 1 0 28 28H40a8 8 0 0 1-8-8z"/><path d="M32 4v20a8 8 0 0 0 8 8h20"/></svg>
+        <div><h3>Para adesivos / comunicação visual</h3><p>Utilize um software voltado para criação, edição e recorte de materiais gráficos com precisão e agilidade no fluxo de produção. <strong>Indicamos o SignMaster e o AnyCut.</strong></p></div>
+      </div>
+      <div class="opt">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"><path d="M6 40v-8l8-4 8-10h20l10 10 6 2v10z"/><circle cx="18" cy="42" r="6" fill="#333436"/><circle cx="48" cy="42" r="6" fill="#333436"/></svg>
+        <div><h3>Para estética automotiva (película / PPF)</h3><p>Opte por um software específico que ofereça bibliotecas prontas e recursos voltados para cortes técnicos e padronizados.</p></div>
+      </div>
+    </div>
+    <button class="done-btn" data-step="3" aria-pressed="false"><span class="lbl">Marcar como concluído</span></button>
+  </div>
+</section>
+
+<!-- PASSO 4 -->
+<section class="band" id="passo-4">
+  <div class="wrap">
+    <div class="step-h"><span class="num">4.</span><h2>Instale o programa no computador</h2><p>Você poderá fazer a instalação e configuração do equipamento no software. Escolha o vídeo de acordo com o seu software:</p></div>
+    <div class="sw">
+      <!-- FILMX: vídeo hospedado no próprio site (assets/cadastro-filmx.mp4). Para usar um vídeo do YouTube no lugar,
+           troque data-mp4/data-poster por data-video="CODIGO_DO_YOUTUBE". -->
+      <article class="card"><span class="n">1</span><div class="logo"><img src="assets/logo-filmx.webp" alt="FilmX" width="640" height="240"></div><div data-mp4="assets/cadastro-filmx.mp4" data-poster="assets/cadastro-filmx-capa.webp" data-title="Cadastro no FilmX"></div><a class="yt" href="https://filmx.com.br" target="_blank" rel="noopener">Site do FilmX ↗</a></article>
+      <article class="card"><span class="n">2</span><div class="logo" style="background:#333436;border-radius:8px;padding:0 10px"><img src="assets/logo-signmaster.webp" alt="SignMaster" width="500" height="48" style="max-height:22px"></div><div data-video="gGQwAHCrXd0" data-title="Instalação no SignMaster"></div></article>
+      <article class="card other"><span class="n">3</span><h3>Outros</h3><p>Usa outro software? Solicite a instalação ao técnico responsável.</p><a class="yt" href="#ajuda" style="align-self:center">Falar com o suporte →</a></article>
+    </div>
+    <button class="done-btn" data-step="4" aria-pressed="false"><span class="lbl">Marcar como concluído</span></button>
+  </div>
+</section>
+
+<!-- PASSO 5 -->
+<section class="band dark" id="passo-5">
+  <div class="wrap">
+    <div class="step-h"><span class="num">5.</span><h2>Assista aos vídeos de treinamento</h2><p>Eles mostram exatamente como usar a máquina, do zero.</p></div>
+    <div class="list5" id="treino"></div>
+    <p class="sub">Outros vídeos</p>
+    <div class="list5" id="outros"></div>
+    <p class="note">Demais dúvidas, entre em contato com nossa <a href="#ajuda">equipe técnica</a>.</p>
+    <button class="done-btn" data-step="5" aria-pressed="false"><span class="lbl">Marcar como concluído</span></button>
+  </div>
+</section>
+
+<!-- PASSO 6 -->
+<section class="band" id="passo-6">
+  <div class="wrap test">
+    <img src="assets/maquina-lateral.webp" alt="Plotter KUTT pronta para o teste de corte" width="1400" height="1254" loading="lazy">
+    <div>
+      <div class="step-h" style="margin-bottom:18px"><span class="num">6.</span><h2>Faça o primeiro teste de corte</h2></div>
+      <p style="font-size:17px;color:var(--muted);margin:0">Esse teste garante que está tudo funcionando corretamente. Ajuste a lâmina, a força e a velocidade conforme o material utilizado e realize os testes até obter o corte preciso.</p>
+      <ul class="tips"><li><b>1</b>Ajuste a lâmina</li><li><b>2</b>Regule força e velocidade</li><li><b>3</b>Repita até obter o corte preciso</li></ul>
+      <button class="done-btn" data-step="6" aria-pressed="false"><span class="lbl">Marcar como concluído</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="band ready">
+  <svg class="check" viewBox="0 0 100 100" fill="none" stroke="#29a9d6" stroke-width="8"><circle cx="50" cy="50" r="44"/><path d="M28 52l15 15 30-32" stroke-linecap="round"/></svg>
+  <div class="wrap">
+    <h2>Seu equipamento <span class="script">está pronto</span> para uso profissional!</h2>
+    <img src="assets/maquina-angulo.webp" alt="" width="1100" height="982" loading="lazy" style="filter:drop-shadow(0 24px 30px #0008)">
+  </div>
+</section>
+
+<section class="band help" id="ajuda">
+  <div class="wrap">
+    <img src="assets/maquina-frente.webp" alt="" width="1072" height="644" loading="lazy">
+    <div>
+      <h2>Precisa de ajuda em qualquer etapa?</h2>
+      <p>É só chamar nosso suporte — vamos te acompanhar até você estar produzindo normalmente. Para isso, acesse o <strong>QR Code</strong> presente na máquina e fale com a gente pelo WhatsApp.</p>
+      <a class="wa" id="waBtn" hidden target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <span class="script">Estamos juntos nessa!</span>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><img src="assets/logo-teknova.webp" alt="Teknova" width="600" height="87"><span>Manual de Treinamento · Plotter de recorte KUTT</span></div></footer>
+
+<script>
+{
+  /* ===== CONFIGURAÇÃO — edite aqui ===== */
+  // Número do WhatsApp do suporte, só dígitos com DDI+DDD (ex.: '5511999999999'). Vazio = botão escondido.
+  const WHATSAPP = '';
+
+  // Vídeos do passo 5 (id = código depois de youtu.be/)
+  const TREINO = [
+    ['nCuWhEufZqY','Alinhamento de roletes da plotter de recorte'],
+    ['s1vjW-6KzuQ','Como alinhar o material na sua plotter de recorte'],
+    ['OiJiHukU6kE','Regulagem de lâmina para adesivos na plotter de recorte'],
+    ['gcTAuQZKQqA','Destaque de adesivos na plotter de recorte']
+  ];
+  const OUTROS = [
+    ['o8d6dn66N78','SignMaster: como fazer corte simples no SignMaster'],
+    ['oJkKnH_6TCM','American Cut: como fazer corte e contorno com o AnyCut']
+  ];
+  /* ===================================== */
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const slot = ([id,t]) => `<div class="card" style="padding:0;background:transparent"><div data-video="${esc(id)}" data-title="${esc(t)}"></div></div>`;
+  document.getElementById('treino').innerHTML = TREINO.map(slot).join('');
+  document.getElementById('outros').innerHTML = OUTROS.map(slot).join('');
+
+  // Dentro de um iframe (pré-visualização) os vídeos abrem no YouTube; no site publicado tocam na própria página.
+  let embed = true; try { embed = window.self === window.top } catch(e) { embed = false }
+
+  for (const el of document.querySelectorAll('[data-mp4]')) {
+    const t = el.dataset.title;
+    el.outerHTML = `<button class="vid" type="button" data-mp4="${esc(el.dataset.mp4)}" aria-label="Assistir: ${esc(t)}"><img src="${esc(el.dataset.poster||'')}" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span><span class="cap">${esc(t)}</span></button>`;
+  }
+  for (const el of document.querySelectorAll('[data-video]')) {
+    const id = el.dataset.video, t = el.dataset.title, url = 'https://youtu.be/' + id;
+    if (!id) { el.outerHTML = `<div class="vid soon">Vídeo em breve<br>${esc(t)}</div>`; continue }
+    const inner = `<img src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span><span class="cap">${esc(t)}</span>`;
+    el.outerHTML = (embed
+      ? `<button class="vid" type="button" data-id="${esc(id)}" aria-label="Assistir: ${esc(t)}">${inner}</button>`
+      : `<a class="vid" href="${url}" target="_blank" rel="noopener" aria-label="Assistir no YouTube: ${esc(t)}">${inner}</a>`)
+      + `<a class="yt" href="${url}" target="_blank" rel="noopener">Abrir no YouTube ↗</a>`;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button.vid'); if (!b) return;
+    if (b && b.dataset.mp4) {
+      const v = document.createElement('video');
+      v.src = b.dataset.mp4; v.controls = true; v.autoplay = true; v.playsInline = true;
+      v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;background:#000';
+      const box = document.createElement('div'); box.className = 'vid'; box.appendChild(v);
+      b.replaceWith(box); v.play().catch(()=>{}); return;
+    }
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.id)}?autoplay=1&rel=0`;
+    f.title = b.getAttribute('aria-label');
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen = true;
+    const box = document.createElement('div'); box.className = 'vid'; box.appendChild(f);
+    b.replaceWith(box);
+  });
+
+  // WhatsApp
+  const wa = document.getElementById('waBtn');
+  if (WHATSAPP) { wa.href = 'https://wa.me/' + WHATSAPP.replace(/\D/g,''); wa.hidden = false }
+
+  // Progresso (salvo no navegador de quem acessa)
+  const KEY = 'kutt-passos';
+  let done = []; try { done = JSON.parse(localStorage.getItem(KEY)) || [] } catch(e) {}
+  const render = () => {
+    for (const b of document.querySelectorAll('.done-btn')) {
+      const on = done.includes(b.dataset.step);
+      b.setAttribute('aria-pressed', on);
+      b.querySelector('.lbl').textContent = on ? 'Concluído' : 'Marcar como concluído';
+      document.querySelector(`.top nav a[href="#passo-${b.dataset.step}"]`)?.classList.toggle('done', on);
+    }
+    document.getElementById('progTxt').textContent = `${done.length} de 6 passos concluídos`;
+    document.getElementById('progBar').style.width = (done.length / 6 * 100) + '%';
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.done-btn'); if (!b) return;
+    const s = b.dataset.step;
+    done = done.includes(s) ? done.filter(x => x !== s) : [...done, s];
+    try { localStorage.setItem(KEY, JSON.stringify(done)) } catch(e) {}
+    render();
+  });
+  render();
+}
+</script>
+</body>
+</html>
